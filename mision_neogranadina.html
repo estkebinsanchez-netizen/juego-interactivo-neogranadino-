@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISIÓN NEOGRANADINA: El Código de la Paz</title>
+    <style>
+        /* ============================================
+           VARIABLES Y CONFIGURACIÓN GENERAL
+           ============================================ */
+        :root {
+            --azumng: #003366;
+            --dorado: #D4AF37;
+            --blanco: #FFFFFF;
+            --rojo: #CE1126;
+            --verde: #28a745;
+            --gris: #f8f9fa;
+            --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--azumng) 0%, #001a33 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           CONTENEDORES DE PANTALLAS
+           ============================================ */
+        .pantalla {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .pantalla.activa {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+           PORTADA
+           ============================================ */
+        .portada-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .escudo-umng {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--azumng), var(--dorado));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 60px;
+            color: var(--blanco);
+            border: 5px solid var(--dorado);
+        }
+
+        .titulo-principal {
+            color: var(--azumng);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .titulo-secundario {
+            color: var(--dorado);
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .subtitulo {
+            color: #666;
+            font-size: 1em;
+            margin-bottom: 30px;
+        }
+
+        /* ============================================
+           BOTONES
+           ============================================ */
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .btn-primario {
+            background: linear-gradient(135deg, var(--azumng), #004d99);
+            color: var(--blanco);
+            box-shadow: 0 4px 15px rgba(0, 51, 102, 0.4);
+        }
+
+        .btn-primario:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 51, 102, 0.6);
+        }
+
+        .btn-secundario {
+            background: linear-gradient(135deg, var(--dorado), #b8962e);
+            color: var(--azumng);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secundario:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn-peligro {
+            background: linear-gradient(135deg, var(--rojo), #a30e1e);
+            color: var(--blanco);
+        }
+
+        /* ============================================
+           INSTRUCCIONES
+           ============================================ */
+        .instrucciones-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .instrucciones-titulo {
+            color: var(--azumng);
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .instrucciones-lista {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .instrucciones-lista li {
+            padding: 15px;
+            margin: 10px 0;
+            background: var(--gris);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1em;
+        }
+
+        .instrucciones-icono {
+            font-size: 1.5em;
+        }
+
+        /* ============================================
+           INPUT NOMBRE
+           ============================================ */
+        .input-nombre {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid var(--azumng);
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .input-nombre:focus {
+            outline: none;
+            border-color: var(--dorado);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ============================================
+           INTERFAZ DE JUEGO
+           ============================================ */
+        .juego-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--azumng);
+            color: var(--blanco);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .vidas-container {
+            font-size: 1.5em;
+        }
+
+        .puntos-container {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .progreso-container {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .progreso-barra {
+            height: 100%;
+            background: linear-gradient(90deg, var(--dorado), #ffd700);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .juego-contenido {
+            margin-top: 100px;
+            padding: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .pregunta-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .pregunta-nivel {
+            background: var(--dorado);
+            color: var(--azumng);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .pregunta-texto {
+            font-size: 1.4em;
+            color: var(--azumng);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .opciones-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .opcion-btn {
+            padding: 20px;
+            background: var(--gris);
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            text-align: left;
+        }
+
+        .opcion-btn:hover {
+            border-color: var(--azumng);
+            background: #e8f4ff;
+            transform: translateX(10px);
+        }
+
+        .opcion-btn.correcta {
+            background: var(--verde);
+            color: var(--blanco);
+            border-color: var(--verde);
+        }
+
+        .opcion-btn.incorrecta {
+            background: var(--rojo);
+            color: var(--blanco);
+            border-color: var(--rojo);
+        }
+
+        /* ============================================
+           FEEDBACK
+           ============================================ */
+        .feedback-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feedback-contenido {
+            background: var(--blanco);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .feedback-icono {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .feedback-titulo {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .feedback-texto {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .feedback-correcto .feedback-titulo { color: var(--verde); }
+        .feedback-incorrecto .feedback-titulo { color: var(--rojo); }
+
+        /* ============================================
+           RETO FINAL
+           ============================================ */
+        .reto-final-textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 20px;
+            font-size: 1.1em;
+            border: 2px solid var(--azumng);
+            border-radius: 15px;
+            resize: vertical;
+            font-family: inherit;
+            line-height: 1.6;
+        }
+
+        .reto-final-textarea:focus {
+            outline: none;
+            border-color: var(--dorado);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .contador-palabras {
+            text-align: right;
+            color: #666;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .reto-puntos {
+            background: var(--gris);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .reto-puntos ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .reto-puntos li {
+            margin: 5px 0;
+        }
+
+        /* ============================================
+           CERTIFICADO
+           ============================================ */
+        .certificado-container {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 60px 40px;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            border: 10px solid var(--dorado);
+            position: relative;
+        }
+
+        .certificado-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .certificado-titulo {
+            color: var(--azumng);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .certificado-subtitulo {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .certificado-cuerpo {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .certificado-nombre {
+            font-size: 2em;
+            color: var(--azumng);
+            font-weight: 700;
+            margin: 20px 0;
+            padding: 10px;
+            border-bottom: 2px solid var(--dorado);
+            display: inline-block;
+        }
+
+        .certificado-texto {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .certificado-checks {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .certificado-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1em;
+        }
+
+        .certificado-check span {
+            color: var(--verde);
+            font-size: 1.3em;
+        }
+
+        .certificado-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--dorado);
+        }
+
+        .certificado-fecha, .certificado-codigo {
+            font-size: 1em;
+            color: #666;
+        }
+
+        .certificado-lema {
+            text-align: center;
+            font-size: 1.3em;
+            color: var(--dorado);
+            font-weight: 600;
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        .certificado-puntaje {
+            background: var(--azumng);
+            color: var(--blanco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 20px 0;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           VICTORIA / REINTENTO
+           ============================================ */
+        .resultado-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .resultado-icono {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .resultado-titulo {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .resultado-victoria .resultado-titulo { color: var(--verde); }
+        .resultado-reintento .resultado-titulo { color: var(--rojo); }
+
+        .resultado-texto {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .resultado-puntaje {
+            font-size: 2em;
+            color: var(--azumng);
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        /* ============================================
+           CONFETI
+           ============================================ */
+        .confeti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--dorado);
+            animation: caer 3s linear infinite;
+            z-index: 3000;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .titulo-principal { font-size: 1.8em; }
+            .titulo-secundario { font-size: 1em; }
+            .portada-container, .instrucciones-container { padding: 25px; }
+            .pregunta-card { padding: 25px; }
+            .pregunta-texto { font-size: 1.2em; }
+            .juego-header { padding: 10px 15px; font-size: 0.9em; }
+            .certificado-container { padding: 30px 20px; }
+            .certificado-titulo { font-size: 1.8em; }
+            .certificado-nombre { font-size: 1.5em; }
+            .certificado-footer { flex-direction: column; gap: 15px; }
+        }
+
+        /* ============================================
+           UTILIDADES
+           ============================================ */
+        .oculto { display: none !important; }
+        .visible { display: block !important; }
+        .centrado { text-align: center; }
+        .negrita { font-weight: 700; }
+        .color-azumng { color: var(--azumng); }
+        .color-dorado { color: var(--dorado); }
+        .color-verde { color: var(--verde); }
+        .color-rojo { color: var(--rojo); }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         PANTALLA 1: PORTADA
+         ============================================ -->
+    <div id="pantalla-portada" class="pantalla activa">
+        <div class="portada-container">
+            <div class="escudo-umng">🎓</div>
+            <h1 class="titulo-principal">MISIÓN NEOGRANADINA</h1>
+            <h2 class="titulo-secundario">El Código de la Paz</h2>
+            <p class="subtitulo">Universidad Militar Nueva Granada<br>Cátedra Neogranadina</p>
+            <p class="subtitulo">Demuestra tu conocimiento sobre la UMNG, Colombia y la Cultura de Paz</p>
+            <div>
+                <button class="btn btn-primario" onclick="mostrarInputNombre()">🎮 COMENZAR MISIÓN</button>
+                <button class="btn btn-secundario" onclick="mostrarPantalla('pantalla-instrucciones')">📖 INSTRUCCIONES</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANTALLA 2: INPUT NOMBRE
+         ============================================ -->
+    <div id="pantalla-nombre" class="pantalla">
+        <div class="portada-container">
+            <div class="escudo-umng">👤</div>
+            <h2 class="titulo-principal">¡Bienvenido Neogranadino!</h2>
+            <p class="subtitulo">Ingresa tu nombre para comenzar la aventura</p>
+            <input type="text" id="inputNombreJugador" class="input-nombre" placeholder="Tu nombre completo" maxlength="50">
+            <button class="btn btn-primario" onclick="guardarNombre()">CONTINUAR</button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANTALLA 3: INSTRUCCIONES
+         ============================================ -->
+    <div id="pantalla-instrucciones" class="pantalla">
+        <div class="instrucciones-container">
+            <h2 class="instrucciones-titulo">📋 INSTRUCCIONES DE LA MISIÓN</h2>
+            <ul class="instrucciones-lista">
+                <li><span class="instrucciones-icono">❤️</span> Tienes 3 vidas disponibles</li>
+                <li><span class="instrucciones-icono">📊</span> Debes obtener 80% de aciertos (16/20)</li>
+                <li><span class="instrucciones-icono">🎯</span> 2 Niveles: Fundamentos y Valores</li>
+                <li><span class="instrucciones-icono">🏆</span> 1 Gran Reto Final integrador</li>
+                <li><span class="instrucciones-icono">📜</span> Certificado al completar exitosamente</li>
+                <li><span class="instrucciones-icono">💡</span> Cada respuesta tiene explicación</li>
+            </ul>
+            <div class="centrado">
+                <button class="btn btn-primario" onclick="iniciarJuego()">✅ ENTENDIDO - INICIAR JUEGO</button>
+                <button class="btn btn-secundario" onclick="mostrarPantalla('pantalla-portada')">⬅ VOLVER</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANTALLA 4-23: JUEGO
+         ============================================ -->
+    <div id="pantalla-juego" class="pantalla">
+        <div class="juego-header">
+            <div class="vidas-container" id="vidasDisplay">❤️❤️❤️</div>
+            <div class="puntos-container">Puntos: <span id="puntosDisplay">0</span></div>
+            <div>Pregunta: <span id="preguntaNumero">1</span>/20</div>
+        </div>
+        <div class="progreso-container">
+            <div class="progreso-barra" id="progresoBarra"></div>
+        </div>
+        <div class="juego-contenido">
+            <div class="pregunta-card">
+                <div class="pregunta-nivel" id="nivelDisplay">NIVEL 1: FUNDAMENTOS</div>
+                <h3 class="pregunta-texto" id="preguntaTexto"></h3>
+                <div class="opciones-container" id="opcionesContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANTALLA 24: RETO FINAL
+         ============================================ -->
+    <div id="pantalla-reto-final" class="pantalla">
+        <div class="juego-header">
+            <div class="vidas-container" id="vidasDisplayReto">❤️❤️❤️</div>
+            <div class="puntos-container">Puntos: <span id="puntosDisplayReto">0</span></div>
+        </div>
+        <div class="juego-contenido">
+            <div class="pregunta-card">
+                <div class="pregunta-nivel">🎯 GRAN RETO FINAL</div>
+                <h3 class="pregunta-texto">Como futuro profesional neogranadino, explica cómo puedes contribuir desde TU profesión a la construcción de paz en Colombia, integrando:</h3>
+                <div class="reto-puntos">
+                    <strong>Debes mencionar:</strong>
+                    <ul>
+                        <li>Los valores de la UMNG (Scientiae, Patriae, Familiae)</li>
+                        <li>La ciencia y tecnología como herramientas</li>
+                        <li>Tu rol como ciudadano</li>
+                        <li>El impacto en tu familia y sociedad</li>
+                    </ul>
+                </div>
+                <textarea id="retoFinalTexto" class="reto-final-textarea" placeholder="Escribe tu respuesta aquí (mínimo 100 palabras)..." oninput="actualizarContadorPalabras()"></textarea>
+                <div class="contador-palabras">Palabras: <span id="contadorPalabras">0</span> / 100 mínimas</div>
+                <div class="centrado" style="margin-top: 20px;">
+                    <button class="btn btn-primario" onclick="enviarRetoFinal()">📤 ENVIAR RESPUESTA</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANTALLA 25: FEEDBACK MODAL
+         ============================================ -->
+    <div id="feedbackModal" class="feedback-modal">
+        <div class="feedback-contenido" id="feedbackContenido">
+            <div class="feedback-icono" id="feedbackIcono"></div>
+            <h3 class="feedback-titulo" id="feedbackTitulo"></h3>
+            <p class="feedback-texto" id="feedbackTexto"></p>
+            <button class="btn btn-primario" onclick="continuarPregunta()">CONTINUAR</button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANTALLA 26: VICTORIA
+         ============================================ -->
+    <div id="pantalla-victoria" class="pantalla">
+        <div class="resultado-container resultado-victoria">
+            <div class="resultado-icono">🎉</div>
+            <h2 class="resultado-titulo">¡FELICIDADES NEOGRANADINO!</h2>
+            <p class="resultado-texto">Has demostrado tu conocimiento sobre la Cátedra Neogranadina y completado exitosamente la misión.</p>
+            <div class="resultado-puntaje">Puntaje Final: <span id="puntajeFinalVictoria">0</span>/200</div>
+            <button class="btn btn-primario" onclick="mostrarCertificado()">📜 VER CERTIFICADO</button>
+            <button class="btn btn-secundario" onclick="reiniciarJuego()">🔄 VOLVER A JUGAR</button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANTALLA 27: REINTENTO
+         ============================================ -->
+    <div id="pantalla-reintento" class="pantalla">
+        <div class="resultado-container resultado-reintento">
+            <div class="resultado-icono">💪</div>
+            <h2 class="resultado-titulo">¡NO TE RINDAS NEOGRANADINO!</h2>
+            <p class="resultado-texto">Necesitas 80% de aciertos para completar la misión. Sigue estudiando los contenidos de la Cátedra Neogranadina.</p>
+            <div class="resultado-puntaje">Tu puntaje: <span id="puntajeFinalReintento">0</span>/200</div>
+            <p class="resultado-texto">Aciertos necesarios: <strong>16 de 20</strong></p>
+            <button class="btn btn-primario" onclick="reiniciarJuego()">🔄 VOLVER A INTENTAR</button>
+            <button class="btn btn-secundario" onclick="mostrarPantalla('pantalla-portada')">🏠 VOLVER AL INICIO</button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PANTALLA 28: CERTIFICADO
+         ============================================ -->
+    <div id="pantalla-certificado" class="pantalla">
+        <div class="certificado-container" id="certificadoParaDescargar">
+            <div class="certificado-header">
+                <div class="escudo-umng" style="width: 100px; height: 100px; font-size: 40px; margin: 0 auto 20px;">🎓</div>
+                <h1 class="certificado-titulo">📜 CERTIFICADO NEOGRANADINO 📜</h1>
+                <p class="certificado-subtitulo">Universidad Militar Nueva Granada</p>
+            </div>
+            <div class="certificado-cuerpo">
+                <p class="certificado-texto">CERTIFICA QUE</p>
+                <div class="certificado-nombre" id="certificadoNombre"></div>
+                <p class="certificado-texto">Ha completado exitosamente la</p>
+                <p class="certificado-texto negrita color-azumng">"MISIÓN NEOGRANADINA: El Código de la Paz"</p>
+                <div class="certificado-checks">
+                    <div class="certificado-check"><span>✓</span> UMNG y sus valores</div>
+                    <div class="certificado-check"><span>✓</span> Ciencia, Tecnología y Sociedad</div>
+                    <div class="certificado-check"><span>✓</span> Patria, Familia y Cultura de Paz</div>
+                </div>
+                <div class="certificado-puntaje">Puntaje Final: <span id="certificadoPuntaje">0</span>/200</div>
+            </div>
+            <div class="certificado-footer">
+                <div class="certificado-fecha">Fecha: <span id="certificadoFecha"></span></div>
+                <div class="certificado-codigo">Código: <span id="certificadoCodigo"></span></div>
+            </div>
+            <div class="certificado-lema">"Scientiae, Patriae, Familiae"</div>
+        </div>
+        <div class="centrado" style="margin-top: 30px;">
+            <button class="btn btn-primario" onclick="descargarCertificado()">📥 DESCARGAR CERTIFICADO</button>
+            <button class="btn btn-secundario" onclick="imprimirCertificado()">🖨️ IMPRIMIR</button>
+            <button class="btn btn-secundario" onclick="mostrarPantalla('pantalla-victoria')">⬅ VOLVER</button>
+        </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT - LÓGICA DEL JUEGO
+         ============================================ -->
+    <script>
+        // ============================================
+        // VARIABLES GLOBALES
+        // ============================================
+        let nombreJugador = '';
+        let preguntaActual = 0;
+        let puntos = 0;
+        let vidas = 3;
+        let aciertos = 0;
+        let rachaCorrecta = 0;
+        let juegoIniciado = false;
+
+        // ============================================
+        // BANCO DE PREGUNTAS
+        // ============================================
+        const preguntasNivel1 = [
+            {
+                tipo: 'opcion_multiple',
+                pregunta: '¿En qué año surgió oficialmente la Universidad Militar Nueva Granada?',
+                opciones: ['A) 1942', 'B) 1962', 'C) 1976', 'D) 1991'],
+                correcta: 2,
+                feedbackCorrecto: '✅ ¡Correcto! La UMNG inició oficialmente en 1976, aunque la idea surgió en 1942.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Fue en la década de los 70, específicamente 1976.'
+            },
+            {
+                tipo: 'verdadero_falso',
+                pregunta: 'Colciencias es ahora el Departamento Administrativo de Ciencia, Tecnología e Innovación',
+                opciones: ['Verdadero', 'Falso'],
+                correcta: 0,
+                feedbackCorrecto: '✅ ¡Correcto! La Ley 1286 de 2009 transformó Colciencias.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: La Ley 1286 de 2009 sí transformó a Colciencias.'
+            },
+            {
+                tipo: 'opcion_multiple',
+                pregunta: '¿Qué significa el lema "Scientiae, Patriae, Familiae"?',
+                opciones: ['A) Ciencia, Patria, Familia', 'B) Estudio, Trabajo, Honor', 'C) Saber, Servir, Proteger'],
+                correcta: 0,
+                feedbackCorrecto: '✅ ¡Correcto! Son los tres pilares del escudo UMNG.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Son las palabras en latín del escudo.'
+            },
+            {
+                tipo: 'caso',
+                pregunta: 'Un estudiante quiere investigar sobre desarrollo sostenible. ¿Qué entidad lo apoya?',
+                opciones: ['A) Bienestar Universitario', 'B) SNCTI/Colciencias', 'C) Relaciones Internacionales'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! El SNCTI coordina la política de CTI en Colombia.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Busca la entidad de ciencia y tecnología.'
+            },
+            {
+                tipo: 'opcion_multiple',
+                pregunta: '¿Qué color representa la serenidad y servicio en el escudo UMNG?',
+                opciones: ['A) Oro', 'B) Azul', 'C) Rojo'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! El azul representa serenidad y servicio.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Es el color del manto en el escudo.'
+            },
+            {
+                tipo: 'verdadero_falso',
+                pregunta: 'La investigación en la UMNG es una función misional de la Universidad',
+                opciones: ['Verdadero', 'Falso'],
+                correcta: 0,
+                feedbackCorrecto: '✅ ¡Correcto! Investigación, docencia y extensión son funciones misionales.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: La UMNG tiene 3 funciones misionales principales.'
+            },
+            {
+                tipo: 'opcion_multiple',
+                pregunta: '¿Quién es el Comandante en Jefe de las Fuerzas Armadas en Colombia?',
+                opciones: ['A) Ministro de Defensa', 'B) Presidente de la República', 'C) General de las FF.MM.'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! El Presidente es Jefe de Estado y Comandante en Jefe.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Es la máxima autoridad ejecutiva del país.'
+            },
+            {
+                tipo: 'caso',
+                pregunta: '¿Qué directiva de la UMNG establece acciones para la paz?',
+                opciones: ['A) Directiva 003', 'B) Directiva 044', 'C) Acuerdo 020'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! Septiembre 2014, Directiva 044 para construcción de paz.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Es la directiva de 2014 sobre paz.'
+            },
+            {
+                tipo: 'opcion_multiple',
+                pregunta: '¿Qué símbolo lleva una pluma y una espada?',
+                opciones: ['A) La Bandera', 'B) El Himno', 'C) El Escudo'],
+                correcta: 2,
+                feedbackCorrecto: '✅ ¡Correcto! Pluma=saber, Espada=fortaleza en el escudo.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Está en el símbolo principal de la UMNG.'
+            },
+            {
+                tipo: 'verdadero_falso',
+                pregunta: 'La familia es el primer grupo social donde se aprenden valores',
+                opciones: ['Verdadero', 'Falso'],
+                correcta: 0,
+                feedbackCorrecto: '✅ ¡Correcto! La familia es el núcleo fundamental de la sociedad.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Es la primera escuela de valores.'
+            }
+        ];
+
+        const preguntasNivel2 = [
+            {
+                tipo: 'opcion_multiple',
+                pregunta: '¿En qué década inició el conflicto armado en Colombia?',
+                opciones: ['A) 1940s', 'B) 1960s', 'C) 1980s'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! El conflicto se remonta a los años 60.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Fue en la década de los 60.'
+            },
+            {
+                tipo: 'caso',
+                pregunta: '¿Qué ley establece la Cátedra de Paz en Colombia?',
+                opciones: ['A) Ley 1732 de 2014', 'B) Ley 1286 de 2009', 'C) Constitución 1991'],
+                correcta: 0,
+                feedbackCorrecto: '✅ ¡Correcto! Ley 1732 establece la Cátedra de Paz.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Es la ley específica de paz de 2014.'
+            },
+            {
+                tipo: 'opcion_multiple',
+                pregunta: '¿Qué guerrilla nació de estudiantes universitarios?',
+                opciones: ['A) FARC', 'B) ELN', 'C) M-19'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! ELN surge de estudiantes; M-19 fue urbano (1970).',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Son las siglas de Ejército de Liberación Nacional.'
+            },
+            {
+                tipo: 'verdadero_falso',
+                pregunta: 'La ciudadanía solo implica el derecho al voto',
+                opciones: ['Verdadero', 'Falso'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! Ciudadanía incluye derechos, deberes y participación activa.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: La ciudadanía es mucho más que votar.'
+            },
+            {
+                tipo: 'opcion_multiple',
+                pregunta: '¿Qué dimensión NO es considerada por Bienestar Universitario?',
+                opciones: ['A) Afectiva', 'B) Económica', 'C) Espiritual'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! Bienestar considera: afectiva, cognitiva, espiritual, física.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Bienestar se enfoca en dimensiones personales, no económicas.'
+            },
+            {
+                tipo: 'caso',
+                pregunta: 'Un estudiante neogranadino debe priorizar:',
+                opciones: ['A) Solo notas académicas', 'B) Formación integral + valores', 'C) Solo deportes'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! La UMNG forma integralmente en saber, ser y hacer.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: La UMNG busca formación completa.'
+            },
+            {
+                tipo: 'opcion_multiple',
+                pregunta: '¿Qué significa PEI en la UMNG?',
+                opciones: ['A) Programa Educativo Integral', 'B) Proyecto Educativo Institucional', 'C) Plan de Estudios Institucional'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! El PEI orienta el "ser, quehacer y deber ser".',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Es el documento rector de la institución.'
+            },
+            {
+                tipo: 'verdadero_falso',
+                pregunta: 'La paz es solo responsabilidad del Gobierno Nacional',
+                opciones: ['Verdadero', 'Falso'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! La paz requiere participación de todos los ciudadanos.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: La paz es responsabilidad de todos.'
+            },
+            {
+                tipo: 'opcion_multiple',
+                pregunta: '¿Qué oficina lidera la internacionalización en la UMNG?',
+                opciones: ['A) Bienestar Universitario', 'B) Oficina de Relaciones Internacionales', 'C) Vicerrectoría Académica'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! Esta oficina coordina cooperación internacional.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Se encarga de convenios con otras universidades.'
+            },
+            {
+                tipo: 'caso',
+                pregunta: 'Para construir cultura de paz, la UMNG promueve:',
+                opciones: ['A) Solo clases teóricas', 'B) Diálogo, reflexión y eventos temáticos', 'C) Solo actividades deportivas'],
+                correcta: 1,
+                feedbackCorrecto: '✅ ¡Correcto! La UMNG genera espacios de discusión y reflexión.',
+                feedbackIncorrecto: '❌ Incorrecto. Pista: Busca la opción más completa sobre paz.'
+            }
+        ];
+
+        // ============================================
+        // FUNCIONES DE NAVEGACIÓN
+        // ============================================
+        function mostrarPantalla(idPantalla) {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById(idPantalla).classList.add('activa');
+        }
+
+        function mostrarInputNombre() {
+            mostrarPantalla('pantalla-nombre');
+        }
+
+        function guardarNombre() {
+            const input = document.getElementById('inputNombreJugador');
+            nombreJugador = input.value.trim();
+            if (nombreJugador.length < 2) {
+                alert('Por favor ingresa tu nombre completo');
+                return;
+            }
+            mostrarPantalla('pantalla-instrucciones');
+        }
+
+        function iniciarJuego() {
+            juegoIniciado = true;
+            preguntaActual = 0;
+            puntos = 0;
+            vidas = 3;
+            aciertos = 0;
+            rachaCorrecta = 0;
+            actualizarInterfaz();
+            mostrarPantalla('pantalla-juego');
+            cargarPregunta();
+        }
+
+        function reiniciarJuego() {
+            iniciarJuego();
+        }
+
+        // ============================================
+        // FUNCIONES DEL JUEGO
+        // ============================================
+        function actualizarInterfaz() {
+            document.getElementById('vidasDisplay').textContent = '❤️'.repeat(vidas);
+            document.getElementById('vidasDisplayReto').textContent = '❤️'.repeat(vidas);
+            document.getElementById('puntosDisplay').textContent = puntos;
+            document.getElementById('puntosDisplayReto').textContent = puntos;
+            document.getElementById('preguntaNumero').textContent = preguntaActual + 1;
+            const progreso = ((preguntaActual) / 20) * 100;
+            document.getElementById('progresoBarra').style.width = progreso + '%';
+        }
+
+        function cargarPregunta() {
+            const todasLasPreguntas = [...preguntasNivel1, ...preguntasNivel2];
+            const pregunta = todasLasPreguntas[preguntaActual];
+            
+            document.getElementById('preguntaTexto').textContent = pregunta.pregunta;
+            document.getElementById('nivelDisplay').textContent = preguntaActual < 10 ? 'NIVEL 1: FUNDAMENTOS' : 'NIVEL 2: VALORES';
+            
+            const opcionesContainer = document.getElementById('opcionesContainer');
+            opcionesContainer.innerHTML = '';
+            
+            pregunta.opciones.forEach((opcion, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'opcion-btn';
+                btn.textContent = opcion;
+                btn.onclick = () => seleccionarRespuesta(index);
+                opcionesContainer.appendChild(btn);
+            });
+            
+            actualizarInterfaz();
+        }
+
+        function seleccionarRespuesta(indiceSeleccionado) {
+            const todasLasPreguntas = [...preguntasNivel1, ...preguntasNivel2];
+            const pregunta = todasLasPreguntas[preguntaActual];
+            const botones = document.querySelectorAll('.opcion-btn');
+            
+            botones.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === pregunta.correcta) {
+                    btn.classList.add('correcta');
+                } else if (index === indiceSeleccionado && index !== pregunta.correcta) {
+                    btn.classList.add('incorrecta');
+                }
+            });
+            
+            if (indiceSeleccionado === pregunta.correcta) {
+                aciertos++;
+                puntos += 10;
+                rachaCorrecta++;
+                if (rachaCorrecta >= 3) {
+                    puntos += 5;
+                }
+                mostrarFeedback(true, pregunta.feedbackCorrecto);
+            } else {
+                vidas--;
+                rachaCorrecta = 0;
+                mostrarFeedback(false, pregunta.feedbackIncorrecto);
+            }
+            
+            actualizarInterfaz();
+            
+            if (vidas <= 0) {
+                setTimeout(() => {
+                    mostrarPantallaReintento();
+                }, 2000);
+            }
+        }
+
+        function mostrarFeedback(esCorrecto, texto) {
+            const modal = document.getElementById('feedbackModal');
+            const contenido = document.getElementById('feedbackContenido');
+            const icono = document.getElementById('feedbackIcono');
+            const titulo = document.getElementById('feedbackTitulo');
+            const textoFeedback = document.getElementById('feedbackTexto');
+            
+            contenido.className = 'feedback-contenido ' + (esCorrecto ? 'feedback-correcto' : 'feedback-incorrecto');
+            icono.textContent = esCorrecto ? '🎉' : '💡';
+            titulo.textContent = esCorrecto ? '¡CORRECTO!' : 'INCORRECTO';
+            textoFeedback.textContent = texto;
+            
+            modal.style.display = 'flex';
+        }
+
+        function continuarPregunta() {
+            document.getElementById('feedbackModal').style.display = 'none';
+            preguntaActual++;
+            
+            if (preguntaActual >= 20) {
+                if (vidas > 0) {
+                    mostrarPantalla('pantalla-reto-final');
+                } else {
+                    mostrarPantallaReintento();
+                }
+            } else {
+                cargarPregunta();
+            }
+        }
+
+        // ============================================
+        // RETO FINAL
+        // ============================================
+        function actualizarContadorPalabras() {
+            const texto = document.getElementById('retoFinalTexto').value;
+            const palabras = texto.trim().split(/\s+/).filter(p => p.length > 0).length;
+            document.getElementById('contadorPalabras').textContent = palabras;
+        }
+
+        function enviarRetoFinal() {
+            const texto = document.getElementById('retoFinalTexto').value;
+            const palabras = texto.trim().split(/\s+/).filter(p => p.length > 0).length;
+            
+            if (palabras < 100) {
+                alert('Tu respuesta debe tener al menos 100 palabras. Actualmente tienes: ' + palabras);
+                return;
+            }
+            
+            // Verificar si cumple el 80%
+            if (aciertos >= 16) {
+                mostrarPantallaVictoria();
+            } else {
+                mostrarPantallaReintento();
+            }
+        }
+
+        // ============================================
+        // PANTALLAS FINALES
+        // ============================================
+        function mostrarPantallaVictoria() {
+            document.getElementById('puntajeFinalVictoria').textContent = puntos;
+            mostrarPantalla('pantalla-victoria');
+            crearConfeti();
+        }
+
+        function mostrarPantallaReintento() {
+            document.getElementById('puntajeFinalReintento').textContent = puntos;
+            mostrarPantalla('pantalla-reintento');
+        }
+
+        function mostrarCertificado() {
+            const fecha = new Date();
+            const fechaFormato = fecha.toLocaleDateString('es-ES', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            const codigo = 'NG-2026-' + Math.random().toString(36).substr(2, 8).toUpperCase();
+            
+            document.getElementById('certificadoNombre').textContent = nombreJugador;
+            document.getElementById('certificadoPuntaje').textContent = puntos;
+            document.getElementById('certificadoFecha').textContent = fechaFormato;
+            document.getElementById('certificadoCodigo').textContent = codigo;
+            
+            mostrarPantalla('pantalla-certificado');
+        }
+
+        function descargarCertificado() {
+            alert('Para descargar: Presiona Ctrl+P (o Cmd+P en Mac) y selecciona "Guardar como PDF"');
+            window.print();
+        }
+
+        function imprimirCertificado() {
+            window.print();
+        }
+
+        function crearConfeti() {
+            const colores = ['#D4AF37', '#003366', '#CE1126', '#28a745', '#ffd700'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confeti = document.createElement('div');
+                    confeti.className = 'confeti';
+                    confeti.style.left = Math.random() * 100 + 'vw';
+                    confeti.style.background = colores[Math.floor(Math.random() * colores.length)];
+                    confeti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confeti);
+                    
+                    setTimeout(() => confeti.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        // ============================================
+        // INICIALIZACIÓN
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎮 MISIÓN NEOGRANADINA - Juego Cargado');
+            console.log('📚 Cátedra Neogranadina - UMNG');
+            console.log('⏰ Fecha: ' + new Date().toLocaleDateString('es-ES'));
+        });
+
+        // Prevenir pérdida de datos al recargar durante el juego
+        window.addEventListener('beforeunload', function(e) {
+            if (juegoIniciado && preguntaActual < 20) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>
